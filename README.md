@@ -46,11 +46,11 @@ flowchart LR
 
 ![CSV to Excel](images/csv_to_excel.png)
 
-**Step 2: Cleaning in Power Query.** Applied steps: Source, Navigation, Promoted Headers, Changed Type, Removed Duplicates, Inserted Conditional Column (`Attrition_Count`), Changed Type.
-- Removed duplicate records (1,480 raw rows came down to 1,473)
+**Step 2: Cleaning in Power Query.** Applied steps: Source, Navigation, Promoted Headers, Changed Type, Removed Duplicates, Inserted Conditional Column (`Attrition_Count`), Changed Type, Removed Duplicates (on `EmpID`).
+- Removed duplicate records. The raw 1,480 rows came down to 1,473 after the first step, and to exactly 1,470 after removing duplicates on `EmpID`, so every employee is counted once
 - Added `Attrition_Count`, a conditional column that turns the Yes/No attrition flag into a number
 - Used the `AgeGroup` (18-25, 26-35, 36-45, 46-55, 55+) and `SalarySlab` (Upto 5k, 5k-10k, 10k-15k, 15k+) bands for segment comparison
-- Known gap: 3 employees (RM1465, RM1466, RM1467) still appear twice, because their rows differ only in `YearsWithCurrManager`. The 57 blanks in that column are also untouched. The column is not used in the dashboard, so removing it before "Remove Duplicates" gives exactly 1,470 rows
+- Note: `YearsWithCurrManager` has 57 blanks. They were left as they are, since this column is not used in the dashboard
 
 ![Power Query](images/power_query_cleaning.png)
 
@@ -97,8 +97,9 @@ Employees working overtime leave at **30.5%** vs **10.4%** without overtime. Sin
 ## 8. Repository Structure
 ```
 .
+├── HR_Analytics.csv         # Raw dataset
+├── HR_Analytics.xlsx        # Dataset converted to Excel
 ├── HR_Analytics.pbix        # Power BI dashboard
-├── HR_Analytics.xlsx        # Dataset
 ├── HR_Analytics.pdf         # Dashboard export
 ├── images/                  # dashboard, process and insight visuals
 └── README.md
